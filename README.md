@@ -9,6 +9,7 @@ Build, measure, and optimize efficient AI systems.</p>
   <a href="https://github.com/pengpengyi92/P-ML/stargazers"><img src="https://img.shields.io/github/stars/pengpengyi92/P-ML?style=flat" alt="Stars"></a>
   <a href="https://github.com/pengpengyi92/P-ML/forks"><img src="https://img.shields.io/github/forks/pengpengyi92/P-ML?style=flat" alt="Forks"></a>
   <a href="https://github.com/pengpengyi92/P-ML/issues"><img src="https://img.shields.io/github/issues/pengpengyi92/P-ML" alt="Open issues"></a>
+  <a href="https://github.com/pengpengyi92/P-ML/releases/latest"><img src="https://img.shields.io/github/v/release/pengpengyi92/P-ML" alt="Latest lab release"></a>
   <a href="LICENSE"><img src="https://img.shields.io/github/license/pengpengyi92/P-ML" alt="MIT license"></a>
   <a href="https://github.com/pengpengyi92/P-ML/actions/workflows/repo-catalog.yml"><img src="https://github.com/pengpengyi92/P-ML/actions/workflows/repo-catalog.yml/badge.svg?branch=main" alt="CPU tests and catalog"></a>
   <a href="pyproject.toml"><img src="https://img.shields.io/badge/Python-%3E%3D3.10-225f95" alt="Python 3.10+"></a>
