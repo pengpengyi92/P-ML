@@ -1,21 +1,37 @@
 name: Repository catalog
 on:
   push:
-    paths: ['ml-repo/**', 'tests/**', 'scripts/collect_ml_ecosystem.py', 'ml-project/linear-regression-feature-scaling/**', 'ml-project/kaggle-matcher/**', '.github/workflows/repo-catalog.yml']
+    paths: ['src/pml/**', 'pyproject.toml', '**.md', 'docs/**', 'benchmarks/**', 'ml-repo/**', 'tests/**', 'scripts/collect_ml_ecosystem.py', 'ml-project/linear-regression-feature-scaling/**', 'ml-project/kaggle-matcher/**', '.github/workflows/repo-catalog.yml']
   pull_request:
-    paths: ['ml-repo/**', 'tests/**', 'scripts/collect_ml_ecosystem.py', 'ml-project/linear-regression-feature-scaling/**', 'ml-project/kaggle-matcher/**', '.github/workflows/repo-catalog.yml']
+    paths: ['src/pml/**', 'pyproject.toml', '**.md', 'docs/**', 'benchmarks/**', 'ml-repo/**', 'tests/**', 'scripts/collect_ml_ecosystem.py', 'ml-project/linear-regression-feature-scaling/**', 'ml-project/kaggle-matcher/**', '.github/workflows/repo-catalog.yml']
 permissions:
   contents: read
 jobs:
   catalog:
     runs-on: ubuntu-latest
     timeout-minutes: 5
+    env:
+      PML_CPU_ONLY: '1'
+    strategy:
+      matrix:
+        python: ['3.10', '3.11', '3.13']
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: '3.11'
-      - run: python -m unittest discover -s tests -v
-      - run: python -m unittest discover -s ml-project/linear-regression-feature-scaling -v
-      - run: python ml-project/kaggle-matcher/benchmark.py
-      - run: python ml-project/kaggle-matcher/pilots/compare.py
+          python-version: ${{ matrix.python }}
+      - run: python -m pip install .
+      - run: pml infra inspect
+      - run: pml inference benchmark --backend mock --output runs/ci.json
+      - if: matrix.python != '3.11'
+        run: python -m unittest discover -s tests -p 'test_pml*.py' -v
+      - if: matrix.python != '3.11'
+        run: python -m unittest discover -s tests -p 'test_inf*.py' -v
+      - if: matrix.python == '3.11'
+        run: python -m unittest discover -s tests -v
+      - if: matrix.python == '3.11'
+        run: python -m unittest discover -s ml-project/linear-regression-feature-scaling -v
+      - if: matrix.python == '3.11'
+        run: python ml-project/kaggle-matcher/benchmark.py
+      - if: matrix.python == '3.11'
+        run: python ml-project/kaggle-matcher/pilots/compare.py

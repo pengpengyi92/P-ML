@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "p-ml-lab"
+version = "0.1.0"
+description = "P-ML infrastructure profiling and inference experiments"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+dependencies = ["psutil>=5.9"]
+
+[project.urls]
+Repository = "https://github.com/pengpengyi92/P-ML"
+
+[project.scripts]
+pml = "pml.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["pml", "pml.*"]
+namespaces = false
