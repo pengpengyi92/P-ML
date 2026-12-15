@@ -20,3 +20,7 @@ Agents may help check sources, deduplicate, summarize evidence and draft a
 contribution under human review and authorization. Do not automatically post,
 install or run submitted code. Catalog inclusion is discovery, not validation or
 an endorsement. Label execution `NOT_RUN` when not checked independently.
+
+## Systems experiments
+
+Use Python 3.11+ for the full suite. Install with `python -m pip install -e .`, set PML_CPU_ONLY=1 and run `python -m unittest discover -s tests` plus `python -m unittest discover -s ml-project/linear-regression-feature-scaling`. Preserve historical fixtures. Review [evidence rules](benchmarks/protocols/); include negative controls, actual versions and failure counts. Share only reviewed aggregate or synthetic receipts, not secrets, private prompts or raw client workloads.

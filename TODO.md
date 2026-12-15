@@ -1,5 +1,12 @@
 # P-ML TODO
 
+## Systems lab 0.1.0
+
+- [x] P0: Install CPU-first package, exercise both runners and reconcile [receipts](benchmarks/).
+- [ ] P1: Run 30 matched timer controls and report the [sampling effect](research/ai-infrastructure/).
+- [ ] P1: Validate an authorized pinned serving pair against [contract fixtures](tests/test_inference.py) before claiming support for a deployment.
+- [ ] P2: Validate one kernel against a numerical oracle; report synchronized and end-to-end timings separately.
+
 ## P0 - Kaggle Competition Matcher v0.1.0 (2026-11-19)
 
 - [x] Ship and document offline URL/slug and English/Chinese description inputs, method routes, and Kaggle fit estimates.

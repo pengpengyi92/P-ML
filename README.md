@@ -1,86 +1,119 @@
-# P-ML: The Open ML, DL & RL Research Lab
+<h1 align="center">P-ML</h1>
+<p align="center"><strong>Open AI Systems &amp; Infrastructure Research Lab</strong><br>
+Build, measure, and optimize efficient AI systems.</p>
 
 <p align="center">
-  <img src="assets/p-ml-research-lab.webp" alt="Xiao G the cat and the ML, DL, and RL robot agents working together at a research table" width="100%">
+  <img src="assets/p-ml-research-lab.webp" alt="Xiao G and the ML, DL and RL robots working at a research table" width="100%">
+</p>
+<p align="center">
+  <a href="https://github.com/pengpengyi92/P-ML/stargazers"><img src="https://img.shields.io/github/stars/pengpengyi92/P-ML?style=flat" alt="Stars"></a>
+  <a href="https://github.com/pengpengyi92/P-ML/forks"><img src="https://img.shields.io/github/forks/pengpengyi92/P-ML?style=flat" alt="Forks"></a>
+  <a href="https://github.com/pengpengyi92/P-ML/issues"><img src="https://img.shields.io/github/issues/pengpengyi92/P-ML" alt="Open issues"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/pengpengyi92/P-ML" alt="MIT license"></a>
+  <a href="https://github.com/pengpengyi92/P-ML/actions/workflows/repo-catalog.yml"><img src="https://github.com/pengpengyi92/P-ML/actions/workflows/repo-catalog.yml/badge.svg?branch=main" alt="CPU tests and catalog"></a>
+  <a href="pyproject.toml"><img src="https://img.shields.io/badge/Python-%3E%3D3.10-225f95" alt="Python 3.10+"></a>
+</p>
+<p align="center">
+  <a href="#quick-start">Quick start</a> · <a href="infra/">Infra</a> · <a href="inference/">Inference</a> · <a href="benchmarks/">Results</a> · <a href="ml-repo/">Catalog</a> · <a href="https://github.com/pengpengyi92/P-ML/discussions">Discussions</a>
 </p>
 
-An ongoing public workspace for machine learning research, reproducible experiments, and learning from first principles. Formerly **ML-Architectures**.
+## News
 
-## New application: Kaggle Competition Matcher v0.1.0
+- **2026-12-15** · P-ML becomes an AI systems and infrastructure lab. The first [Infra and Inference package](CHANGELOG.md) ships with CPU receipts and an offline serving exercise. [P-CSDSAI](https://github.com/pengpengyi92/p-csdsai) is the companion curriculum.
+- **2026-11-19** · [Kaggle Competition Matcher](ml-project/kaggle-matcher/) and [two pilot receipts](ml-project/kaggle-matcher/pilots/) remain available with independent versioning.
 
-Match a Kaggle competition to a learning paradigm, a first model to try, a validation
-plan, and a CPU/GPU/RAM budget. Use one of six built-in competition URLs or paste a
-new task description in English or Chinese. Runs offline with Python 3.11+, no installs.
+[Earlier announcements and original resource guide](update/pre-lab.md) · [Founding statement](update/2026-11-14-p-ml-research-statement.md)
+
+## Overview
+
+How much useful work finishes before a deadline, and which resource limits it? P-ML is an open research and engineering lab for hardware-aware computing, efficient inference, distributed execution and reproducible benchmarks. Start with a concrete workload, check correctness, then change one constraint at a time.
+
+## Research areas
+
+| Track | Question | Starting point |
+| --- | --- | --- |
+| AI infrastructure | Does the sampler perturb the workload? | [Control design](research/ai-infrastructure/) |
+| Hardware & computing architecture | Where do bytes move? | [Host and accelerator inventory](infra/hardware/) |
+| GPU programming & kernel optimization | Is the bottleneck arithmetic or memory? | [Kernel protocol](research/hardware/) |
+| LLM inference & model serving | Which calls meet a deadline? | [Inference](inference/) |
+| Distributed computing | Where is the slowest rank? | [Scaling protocol](research/distributed-systems/) |
+| Training & post-training infrastructure | How much training is useful work? | [Training plan](infra/training/) |
+| Reinforcement learning infrastructure | Where does a rollout wait? | [RL stages](infra/training/) |
+| Agent runtime & harness | Do retries help the task succeed? | [Replay controls](infra/agent-runtime/) |
+| Memory & resource management | Whose memory did we sample? | [Memory](infra/memory/) · [Scheduling](infra/scheduler/) |
+| Benchmarking & performance engineering | Can another reader audit the result? | [Protocol](benchmarks/protocols/) |
+
+## Architecture
+
+![Shared benchmark workflow](docs/figures/workflow.svg)
+
+[Research stack](docs/figures/research-stack.svg) · [Run schema](docs/architecture/) · [Python package](src/pml/)
+
+## P-ML Infra
+
+Inspect the host and time an explicit command with sampling, warmups, repetitions and deadlines. CPU-only installation is the baseline. Optional NVIDIA counters describe the device, not just your process. [Guide and limitations](infra/)
+
+## P-ML Inference
+
+Generate seeded traffic with controlled concurrency and arrival rates. Compare latency, token throughput and deadline goodput. The mock works offline; real endpoints must satisfy the [HTTP contract](inference/adapters/). [Workload examples](inference/examples/)
+
+## Quick start
+
+From this checkout in an activated Python 3.10+ environment:
 
 ```sh
-python ml-project/kaggle-matcher/matcher.py https://www.kaggle.com/competitions/titanic
+python -m pip install -e .
+pml infra inspect
+pml infra profile -- python examples/workload.py
+pml infra benchmark --workload cpu-matmul --output runs/cpu.json
+pml infra report --input runs/cpu.json
+pml inference benchmark --backend mock --workload mixed --output runs/mock/one.json
+pml inference compare --input runs/mock --output runs/comparison.md
 ```
 
-[Quickstart and output guide](ml-project/kaggle-matcher/README.md) ·
-[EADB acceptance and benchmark](report/2026-11-19-kaggle-matcher-eadb.md).
-Two Kaggle pilots ran without competition submissions: **Titanic CPU** took 5.35 s
-(181 MiB peak process RAM); **Digit Recognizer T4 CNN** took 29.88 s (1.49 GiB RAM,
-215 MiB sampled VRAM). These are fixed-workload measurements, not runtime promises.
+[Installation and CPU-only mode](docs/guides/) · [Exact reproduction](benchmarks/workloads/)
 
-## From ML-Architectures to P-ML: An Open Machine Learning Research Statement
+## Benchmark results
 
-**Published:** `2026-11-14T03:16:18+08:00` (Asia/Shanghai, UTC+08:00)
+| Receipt | Observation | Scope |
+| --- | --- | --- |
+| [CPU matmul](benchmarks/results/infra/cpu.md) | 5/5 successful, 296.59 ms median | MEASURED · one host, process startup included |
+| [Mixed traffic](benchmarks/reports/mock.md) | 16/16 successful at each of two concurrency levels | SIMULATED · no model served |
 
-ML-Architectures began in April 2025 as a small teaching and learning project about what happens inside machine learning models. P-ML keeps those foundations and expands them into an ongoing public home for learning, original ML research, reproductions, and curated resources. We will publish what we try, what we measure, what fails, and what remains open to question.
+See [raw evidence](benchmarks/) and the [benchmark card](BENCHMARK_CARD.md). Real server performance and physical GPU execution for this package are **NOT_RUN**.
 
-P University is a **private** research initiative. P-ML may cite or adapt selected material from its Department of CSDSAI when it has been cleared for public release. This does not open the private workspace or its underlying materials. P-ML also conducts research directly in public, independently of that source.
+## Hardware research
 
-Bring your own algorithms, research questions, replication attempts, negative results, or useful ML resources. Use Discussions to explore ideas, Issues to propose submissions or track concrete work, and pull requests to add entries or reproducible research.
+![Computing stack](docs/figures/hardware.svg)
 
-[Archived statement](update/2026-11-14-p-ml-research-statement.md)
+Study CPUs, NVIDIA and AMD GPUs, TPUs, memory bandwidth and heterogeneous placement. A vendor peak is not a benchmark. [Hardware research brief](research/hardware/) · [Host controls](infra/host-systems/)
 
-## Explore the repository
+## Research papers
 
-**Priority expansion · [CV / DL / RL:43 new primary repositories](ml-repo/cv-dl-rl/README.md)**
-adds16 computer-vision,11 deep-learning and16 reinforcement-learning projects. The
-combined canonical catalog now has116 unique projects. Deep learning is a continuing
-focus: gradients, training state, fine-tuning, parallelism and reliable evaluation.
-[Focus report](report/2026-11-15-cv-dl-rl.md). Source/rights checks are not model execution.
+[Paper notes](ml-paper/) · [Reproductions and original experiments](ml-project/) · [Model foundations](models/) · [Learning sites](ml-website/)
 
-**2026-11-15 · [ML ecosystem map:73 primary repositories /15 routes](ml-repo/ecosystem/README.md)**
-covers frameworks, supervised/unsupervised/self-supervised learning, RL, vision, audio,
-probabilistic/time-series/graph learning, evaluation and serving. Source pins, rights,
-archives and task-specific experiment protocols accompany the catalog.
-[Investigation report](report/2026-11-15-ml-ecosystem.md). This is a bounded curated map,
-not all ML software or a claim to have run every library. Prior10 detailed cards remain.
+The **116-project catalog** combines [73 ecosystem projects](ml-repo/ecosystem/) and [43 CV, DL and RL projects](ml-repo/cv-dl-rl/). Begin with the [10 detailed reading cards](ml-repo/). Inclusion is not execution or endorsement.
 
-Start with the [10-repository ML reading guide](ml-repo/README.md): classical
-models, deep learning, LLM tools, data and evaluation. Each card states why it
-belongs in P-ML, pinned source entry points, learning questions and unrun exercises.
-[repo/](repo/README.md) is a navigation alias; ml-repo/ remains canonical.
+## Roadmap
 
-| Area | What belongs here |
-| --- | --- |
-| [`ml-paper/`](ml-paper/) | Papers, reading notes, and replication leads |
-| [`ml-project/`](ml-project/) | Original experiments, reproductions, and runnable learning projects |
-| [`ml-repo/`](ml-repo/) | Curated ML code repositories, with notes on what to inspect or run |
-| [`ml-website/`](ml-website/) | Public courses, documentation, tutorials, and other learning sites |
-| [`models/`](models/) | Legacy architecture notes, starting with [linear regression](models/linear_regression/readme.md) |
-| [`update/`](update/) | Dated statements and changes to the research direction |
+First measure sampler overhead and test prefix reuse against a real server with controlled inputs. [Research gates](ROADMAP.md) · [Task list](TODO.md)
 
-No installation is needed to read the notes or indexes. The [first experiment](ml-project/linear-regression-feature-scaling/) runs with Python 3.11+ and the standard library. Check each future project's README for its own requirements.
+## Community
 
-## Contribute
+[Share ML, DL or RL work](https://github.com/pengpengyi92/P-ML/issues/2) · [Research Exchange](https://github.com/pengpengyi92/P-ML/discussions/3) · [General call](https://github.com/pengpengyi92/P-ML/issues/1)
 
-- [Share your ML / DL / RL work (#2)](https://github.com/pengpengyi92/P-ML/issues/2): submit a repo, public paper, research idea, replication or negative result. Choose **ML / DL / RL / Combined**.
-- [Research Exchange (#3)](https://github.com/pengpengyi92/P-ML/discussions/3): discuss the work and find the credited, curated community index. One original thread per work; cross-link instead of reposting.
-- [General call for contributions (#1)](https://github.com/pengpengyi92/P-ML/issues/1) stays open for broader suggestions. Use [Issues](https://github.com/pengpengyi92/P-ML/issues) for corrections or concrete experiment proposals.
-- Pull requests: follow [CONTRIBUTING.md](CONTRIBUTING.md). Both maintainer-curated and community submissions are welcome.
+[Submit a public Kaggle artifact](https://github.com/pengpengyi92/P-ML/issues/4) · [Discuss methods](https://github.com/pengpengyi92/P-ML/discussions/5)
 
-P-ML welcomes AI-native collaboration: agents can help document, verify and
-draft contributions with disclosure, human review and authorization before posting.
+## Contributing
 
-### Kaggle community
+Bring a falsifiable question, code, fixed inputs and limitations. Negative results are welcome. [Contribution guide](CONTRIBUTING.md) · [Agent guidelines](AGENTS.md)
 
-Share a public Kaggle notebook, competition solution, research write-up or
-project collection in [Kaggle intake #4](https://github.com/pengpengyi92/P-ML/issues/4).
-Discuss it and browse the curated index in the [Kaggle Community Hub #5](https://github.com/pengpengyi92/P-ML/discussions/5).
-Classical ML, DL, RL, LLMs, generative AI and agents are all welcome.
-Start on Kaggle: [Competitions](https://www.kaggle.com/competitions) · [Notebooks](https://www.kaggle.com/code) · [Discussions](https://www.kaggle.com/discussions).
+## Related projects
 
-See [AGENTS.md](AGENTS.md) for project history, evidence standards, and the public/private boundary; [TODO.md](TODO.md) for the research backlog; and [LICENSE](LICENSE) for repository terms. Linked third-party resources retain their own terms.
+**P-ML** · Build, measure, optimize, research. For structured courses and educational materials visit **[P-CSDSAI](https://github.com/pengpengyi92/p-csdsai)** · Learn, teach, explain, practice.
+
+![How classroom and lab connect](docs/figures/responsibility.svg)
+
+## License
+
+[MIT](LICENSE). Third-party projects and linked datasets retain their own terms.

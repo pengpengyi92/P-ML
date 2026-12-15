@@ -1,5 +1,16 @@
 # P-ML relaunch — benchmark card
 
+## Systems lab 0.1.0 · 2026-12-15
+
+| Step | Evidence |
+| --- | --- |
+| Baseline | Original 67 catalog/Matcher tests and 3 standalone experiment tests; no common profiling package. Mock concurrency 1 is the accounting control. |
+| Change | Shared CPU sampler, explicit subprocess runner, synthetic and HTTP clients. Change only mock concurrency from 1 to 4. |
+| Measure | [Recipes](benchmarks/workloads/): CPU 1+5 invocations; mock 2+16 requests per arm. Reject missing attempts, unequal per-index usage, unlabeled synthetic evidence or untraceable source. |
+| Result | [Receipts](benchmarks/) at 89096ae: median CPU 296.59 ms, 5/5; 16/16 scored mock successes in each arm; 428 synthetic output IDs in each. No failed warmups. |
+| Trade-off | CPU wall time includes startup. Sub-5-ms mock windows do not resolve sustained utilization. Remote model quality, GPU and cost: UNMEASURED. |
+| Next Action | Repeat a paired real-server experiment only with authorized resources; compare deadline goodput, failure counts and usage coverage. |
+
 ## Kaggle Competition Matcher v0.1.0 - 2026-11-19
 
 | Step | Evidence |

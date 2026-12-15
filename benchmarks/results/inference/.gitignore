@@ -1,0 +1,3 @@
+# Keep per-run JSON and CSV. Publish the combined charts in benchmarks/reports.
+/c[0-9]*.md
+/c[0-9]*-*.svg

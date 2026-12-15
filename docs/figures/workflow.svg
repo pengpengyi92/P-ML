@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="name note" viewBox="0 0 960 330">
+  <title id="name">Shared benchmark workflow</title>
+  <desc id="note">Discover → Configure → Run → Export. Control: label simulation separately and record failures, not just successes.</desc>
+  <rect width="960" height="330" rx="18" fill="#102337"/>
+  <g font-family="system-ui, sans-serif" fill="#eff7ff">
+    <text x="32" y="36" fill="#51d8bf" font-size="14" font-weight="700" letter-spacing="2">P-ML   /   FIELD GUIDE   04</text>
+    <text x="32" y="75" font-size="29" font-weight="700">Shared benchmark workflow</text>
+    <text x="32" y="105" font-size="17" fill="#c6d9eb">Two measurement planes linked by one run ID.</text>
+    <g transform="translate(32 133)">
+      <rect width="194" height="123" rx="9" fill="#193952" stroke="#46728d"/>
+      <text x="15" y="33" fill="#51d8bf" font-size="20" font-weight="700">Discover</text>
+      <text x="15" y="70" font-size="17">Host inventory</text>
+      <text x="15" y="98" font-size="17">Source revision</text>
+      <path d="M200 61h26m-7-7 7 7-7 7" fill="none" stroke="#92bcd1" stroke-width="2"/>
+    </g>
+    <g transform="translate(266 133)">
+      <rect width="194" height="123" rx="9" fill="#193952" stroke="#46728d"/>
+      <text x="15" y="33" fill="#51d8bf" font-size="20" font-weight="700">Configure</text>
+      <text x="15" y="70" font-size="17">Workload ID</text>
+      <text x="15" y="98" font-size="17">Seed · warmup</text>
+      <path d="M200 61h26m-7-7 7 7-7 7" fill="none" stroke="#92bcd1" stroke-width="2"/>
+    </g>
+    <g transform="translate(500 133)">
+      <rect width="194" height="123" rx="9" fill="#193952" stroke="#46728d"/>
+      <text x="15" y="33" fill="#ffcd87" font-size="20" font-weight="700">Run</text>
+      <text x="15" y="70" font-size="17">Wall time · RSS</text>
+      <text x="15" y="98" font-size="17">Client metrics</text>
+      <path d="M200 61h26m-7-7 7 7-7 7" fill="none" stroke="#92bcd1" stroke-width="2"/>
+    </g>
+    <g transform="translate(734 133)">
+      <rect width="194" height="123" rx="9" fill="#193952" stroke="#46728d"/>
+      <text x="15" y="33" fill="#ffcd87" font-size="20" font-weight="700">Export</text>
+      <text x="15" y="70" font-size="17">JSON · CSV</text>
+      <text x="15" y="98" font-size="17">Markdown · SVG</text>
+    </g>
+    <text x="32" y="299" font-size="17" fill="#c6d9eb">Control: label simulation separately and record failures, not just successes.</text>
+  </g>
+</svg>

@@ -1,6 +1,6 @@
 # Working on P-ML
 
-P-ML is a public, continuously maintained machine learning research and learning repository. Welcome community Discussions, original ML algorithms, experiments, replications, corrections, and curated resources.
+P-ML is an open AI systems and infrastructure research lab. Keep executable instrumentation in [src/pml](src/pml/); guides outside it must not duplicate the implementation. Follow the [benchmark protocol](benchmarks/protocols/) and separate mock from real data. Install via `python -m pip install -e .` before testing. Route structured courses to [P-CSDSAI](https://github.com/pengpengyi92/p-csdsai). Welcome community Discussions, original ML algorithms, experiments, replications, corrections, and curated resources.
 
 ## History and direction
 
